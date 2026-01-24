@@ -118,22 +118,33 @@ npm run dev:frontend
 
 ### Avec Docker
 
+**Note**: Un script helper `docker.sh` est disponible pour faciliter l'utilisation de Docker.
+
 #### Mode développement (avec hot-reload)
 
 ```bash
-# Démarrer tous les services en mode développement
-docker compose -f docker compose.dev.yml up
+# Avec le script helper
+./docker.sh up-dev
+
+# Ou directement avec docker compose
+docker compose -f docker-compose.dev.yml up
 
 # Ou en arrière-plan
-docker compose -f docker compose.dev.yml up -d
+docker compose -f docker-compose.dev.yml up -d
 
 # Arrêter les services
-docker compose -f docker compose.dev.yml down
+./docker.sh down
+# ou
+docker compose -f docker-compose.dev.yml down
 ```
 
 #### Mode production
 
 ```bash
+# Avec le script helper
+./docker.sh up-prod
+
+# Ou directement avec docker compose
 # Construire et démarrer tous les services en mode production
 docker compose up --build
 
@@ -141,10 +152,35 @@ docker compose up --build
 docker compose up -d
 
 # Arrêter les services
+./docker.sh down
+# ou
 docker compose down
 
 # Arrêter et supprimer les volumes (données)
+./docker.sh down-clean
+# ou
 docker compose down -v
+```
+
+#### Script helper Docker
+
+Le script `docker.sh` fournit des commandes simplifiées :
+
+```bash
+./docker.sh help              # Afficher l'aide
+./docker.sh up-prod           # Démarrer en mode production
+./docker.sh up-dev            # Démarrer en mode développement
+./docker.sh down              # Arrêter les services
+./docker.sh down-clean        # Arrêter et supprimer les volumes
+./docker.sh logs              # Voir tous les logs
+./docker.sh logs-backend      # Voir les logs du backend
+./docker.sh logs-frontend     # Voir les logs du frontend
+./docker.sh build             # Construire les images
+./docker.sh rebuild           # Reconstruire sans cache
+./docker.sh restart           # Redémarrer les services
+./docker.sh ps                # État des conteneurs
+./docker.sh shell-backend     # Shell dans le conteneur backend
+./docker.sh shell-frontend    # Shell dans le conteneur frontend
 ```
 
 #### Commandes utiles Docker
@@ -162,6 +198,44 @@ docker compose build
 
 # Reconstruire sans cache
 docker compose build --no-cache
+
+# Exécuter une commande dans un conteneur
+docker compose exec backend sh
+docker compose exec frontend sh
+
+# Voir l'état des conteneurs
+docker compose ps
+
+# Redémarrer un service
+docker compose restart backend
+docker compose restart frontend
+```
+
+### Architecture Docker
+
+Le projet utilise une architecture multi-conteneurs avec :
+
+- **backend** : API NestJS s'exécutant sur le port 3001
+- **frontend** : Application Nuxt 3 s'exécutant sur le port 3000
+- **backend-data** : Volume persistant pour la base de données SQLite
+
+Les conteneurs sont connectés via un réseau Docker personnalisé (`coop-network`) permettant la communication entre services.
+
+#### Fichiers Docker
+
+- `apps/backend/Dockerfile` : Image Docker pour l'API backend
+- `apps/frontend/Dockerfile` : Image Docker pour l'application frontend
+- `docker-compose.yml` : Configuration production
+- `docker-compose.dev.yml` : Configuration développement avec hot-reload
+- `.dockerignore` : Fichiers exclus du contexte de build
+
+#### Volumes
+
+En mode production, les données de la base SQLite sont persistées dans un volume Docker nommé `backend-data`. Pour réinitialiser la base de données :
+
+```bash
+docker compose down -v  # Supprime tous les volumes
+docker compose up -d    # Redémarre avec une base vierge
 ```
 
 L'application sera accessible sur :
