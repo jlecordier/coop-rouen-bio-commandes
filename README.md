@@ -122,46 +122,46 @@ npm run dev:frontend
 
 ```bash
 # Démarrer tous les services en mode développement
-docker-compose -f docker-compose.dev.yml up
+docker compose -f docker compose.dev.yml up
 
 # Ou en arrière-plan
-docker-compose -f docker-compose.dev.yml up -d
+docker compose -f docker compose.dev.yml up -d
 
 # Arrêter les services
-docker-compose -f docker-compose.dev.yml down
+docker compose -f docker compose.dev.yml down
 ```
 
 #### Mode production
 
 ```bash
 # Construire et démarrer tous les services en mode production
-docker-compose up --build
+docker compose up --build
 
 # Ou en arrière-plan
-docker-compose up -d
+docker compose up -d
 
 # Arrêter les services
-docker-compose down
+docker compose down
 
 # Arrêter et supprimer les volumes (données)
-docker-compose down -v
+docker compose down -v
 ```
 
 #### Commandes utiles Docker
 
 ```bash
 # Voir les logs
-docker-compose logs -f
+docker compose logs -f
 
 # Voir les logs d'un service spécifique
-docker-compose logs -f backend
-docker-compose logs -f frontend
+docker compose logs -f backend
+docker compose logs -f frontend
 
 # Reconstruire les images
-docker-compose build
+docker compose build
 
 # Reconstruire sans cache
-docker-compose build --no-cache
+docker compose build --no-cache
 ```
 
 L'application sera accessible sur :
