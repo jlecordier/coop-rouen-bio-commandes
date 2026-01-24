@@ -1,6 +1,9 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
 # Nestjs specific
 /dist
-/node_modules
 /build
 /tmp
 
@@ -18,7 +21,35 @@ lerna-debug.log*
 .env.development
 .env.test
 .env.production
+.env.local
 
 # temp directory
 .temp
 .tmp
+
+# Nuxt
+.nuxt
+.output
+.nitro
+
+# Database
+*.sqlite
+*.db
+data/
+
+# Testing
+coverage/
+test-results/
+playwright-report/
+playwright/.cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
