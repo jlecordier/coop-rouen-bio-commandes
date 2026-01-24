@@ -1,4 +1,4 @@
-import { Injectable, OnModuleInit, OnModuleDestroy } from '@nestjs/common';
+import { Injectable, OnModuleInit, OnModuleDestroy, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import Database from 'better-sqlite3';
 import * as path from 'path';
@@ -7,6 +7,7 @@ import * as fs from 'fs';
 @Injectable()
 export class DatabaseService implements OnModuleInit, OnModuleDestroy {
   private db: Database.Database;
+  private readonly logger = new Logger(DatabaseService.name);
 
   constructor(private configService: ConfigService) {}
 
@@ -22,12 +23,15 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
       fs.mkdirSync(dir, { recursive: true });
     }
 
-    this.db = new Database(dbPath, {
-      verbose: this.configService.get('NODE_ENV') === 'development' ? console.log : undefined,
-    });
+    const verbose =
+      this.configService.get('NODE_ENV') === 'development'
+        ? (message?: unknown) => this.logger.debug(message)
+        : undefined;
+
+    this.db = new Database(dbPath, { verbose });
 
     this.initializeSchema();
-    console.log(`📦 Database initialized at: ${dbPath}`);
+    this.logger.log(`📦 Database initialized at: ${dbPath}`);
   }
 
   onModuleDestroy() {
@@ -63,14 +67,26 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
     return this.db;
   }
 
+  /**
+   * Execute a SELECT query and return all results.
+   * Note: Use prepared statements and parameterized queries to prevent SQL injection.
+   */
   query<T = unknown>(sql: string, params: unknown[] = []): T[] {
     return this.db.prepare(sql).all(...params) as T[];
   }
 
+  /**
+   * Execute an INSERT, UPDATE, or DELETE query.
+   * Note: Use prepared statements and parameterized queries to prevent SQL injection.
+   */
   run(sql: string, params: unknown[] = []): Database.RunResult {
     return this.db.prepare(sql).run(...params);
   }
 
+  /**
+   * Execute a SELECT query and return the first result.
+   * Note: Use prepared statements and parameterized queries to prevent SQL injection.
+   */
   get<T = unknown>(sql: string, params: unknown[] = []): T | undefined {
     return this.db.prepare(sql).get(...params) as T | undefined;
   }
