@@ -178,20 +178,31 @@ docker compose down -v
 Le script `docker.sh` fournit des commandes simplifiées :
 
 ```bash
-./docker.sh help              # Afficher l'aide
-./docker.sh up-prod           # Démarrer en mode production
-./docker.sh up-dev            # Démarrer en mode développement
-./docker.sh down              # Arrêter les services
-./docker.sh down-clean        # Arrêter et supprimer les volumes
-./docker.sh logs              # Voir tous les logs
-./docker.sh logs-backend      # Voir les logs du backend
-./docker.sh logs-frontend     # Voir les logs du frontend
-./docker.sh build             # Construire les images
-./docker.sh rebuild           # Reconstruire sans cache
-./docker.sh restart           # Redémarrer les services
-./docker.sh ps                # État des conteneurs
-./docker.sh shell-backend     # Shell dans le conteneur backend
-./docker.sh shell-frontend    # Shell dans le conteneur frontend
+./docker.sh help                    # Afficher l'aide
+./docker.sh up-prod                 # Démarrer en mode production
+./docker.sh up-dev                  # Démarrer en mode développement
+./docker.sh down                    # Arrêter les services
+./docker.sh down-clean              # Arrêter et supprimer les volumes
+./docker.sh logs [prod|dev]         # Voir tous les logs (défaut: prod)
+./docker.sh logs-backend [prod|dev] # Voir les logs du backend
+./docker.sh logs-frontend [prod|dev] # Voir les logs du frontend
+./docker.sh build                   # Construire les images
+./docker.sh rebuild                 # Reconstruire sans cache
+./docker.sh restart [prod|dev]      # Redémarrer les services
+./docker.sh ps [prod|dev]           # État des conteneurs
+./docker.sh shell-backend [prod|dev]  # Shell dans le conteneur backend
+./docker.sh shell-frontend [prod|dev] # Shell dans le conteneur frontend
+```
+
+Exemples :
+```bash
+# Démarrer en développement et voir les logs du backend
+./docker.sh up-dev
+./docker.sh logs-backend dev
+
+# Démarrer en production et voir tous les logs
+./docker.sh up-prod
+./docker.sh logs
 ```
 
 #### Commandes utiles Docker
