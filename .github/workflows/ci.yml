@@ -119,7 +119,7 @@ jobs:
   build:
     name: Build Project
     runs-on: ubuntu-latest
-    needs: [formatting, linting, unit-tests, integration-tests]
+    needs: [formatting, linting, unit-tests, integration-tests, e2e-tests]
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -144,6 +144,6 @@ jobs:
         with:
           name: build-artifacts
           path: |
-            apps/backend/dist/
+            dist/
             apps/frontend/.output/
           retention-days: 7
