@@ -1,0 +1,67 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+      target: base
+    container_name: coop-backend-dev
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - NODE_ENV=development
+      - DATABASE_PATH=./data/database.sqlite
+      - FRONTEND_URL=http://localhost:3000
+    volumes:
+      - ./apps/backend:/app/apps/backend
+      - ./package.json:/app/package.json
+      - backend-node-modules:/app/node_modules
+      - backend-app-node-modules:/app/apps/backend/node_modules
+      - backend-data:/app/apps/backend/data
+    working_dir: /app/apps/backend
+    command: sh -c "npm install && npm run dev"
+    networks:
+      - coop-network
+
+  frontend:
+    build:
+      context: .
+      dockerfile: apps/frontend/Dockerfile
+      target: base
+    container_name: coop-frontend-dev
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+      - "24678:24678" # Nuxt dev server HMR
+    environment:
+      - NUXT_PUBLIC_API_BASE=http://localhost:3001
+    volumes:
+      - ./apps/frontend:/app/apps/frontend
+      - ./package.json:/app/package.json
+      - frontend-node-modules:/app/node_modules
+      - frontend-app-node-modules:/app/apps/frontend/node_modules
+    working_dir: /app/apps/frontend
+    command: sh -c "npm install && npm run dev"
+    depends_on:
+      - backend
+    networks:
+      - coop-network
+
+volumes:
+  backend-data:
+    driver: local
+  backend-node-modules:
+    driver: local
+  backend-app-node-modules:
+    driver: local
+  frontend-node-modules:
+    driver: local
+  frontend-app-node-modules:
+    driver: local
+
+networks:
+  coop-network:
+    driver: bridge

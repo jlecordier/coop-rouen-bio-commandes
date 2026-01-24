@@ -41,14 +41,29 @@ coop-rouen-bio-commandes/
 
 ## Prérequis
 
+### Installation locale
+
 - Node.js >= 18.0.0
 - npm >= 9.0.0
 
+### Installation avec Docker
+
+- Docker >= 20.10.0
+- Docker Compose >= 2.0.0
+
 ## Installation
+
+### Installation locale
 
 ```bash
 # Installer toutes les dépendances
 npm install
+```
+
+### Installation avec Docker
+
+```bash
+# Aucune installation nécessaire, Docker s'occupe de tout
 ```
 
 ## Configuration
@@ -82,14 +97,16 @@ Variables d'environnement disponibles :
 
 ## Développement
 
-### Lancer tout le projet
+### Avec Node.js (Installation locale)
+
+#### Lancer tout le projet
 
 ```bash
 # Démarrer backend et frontend simultanément
 npm run dev
 ```
 
-### Lancer individuellement
+#### Lancer individuellement
 
 ```bash
 # Backend seulement (port 3001)
@@ -97,6 +114,54 @@ npm run dev:backend
 
 # Frontend seulement (port 3000)
 npm run dev:frontend
+```
+
+### Avec Docker
+
+#### Mode développement (avec hot-reload)
+
+```bash
+# Démarrer tous les services en mode développement
+docker-compose -f docker-compose.dev.yml up
+
+# Ou en arrière-plan
+docker-compose -f docker-compose.dev.yml up -d
+
+# Arrêter les services
+docker-compose -f docker-compose.dev.yml down
+```
+
+#### Mode production
+
+```bash
+# Construire et démarrer tous les services en mode production
+docker-compose up --build
+
+# Ou en arrière-plan
+docker-compose up -d
+
+# Arrêter les services
+docker-compose down
+
+# Arrêter et supprimer les volumes (données)
+docker-compose down -v
+```
+
+#### Commandes utiles Docker
+
+```bash
+# Voir les logs
+docker-compose logs -f
+
+# Voir les logs d'un service spécifique
+docker-compose logs -f backend
+docker-compose logs -f frontend
+
+# Reconstruire les images
+docker-compose build
+
+# Reconstruire sans cache
+docker-compose build --no-cache
 ```
 
 L'application sera accessible sur :
