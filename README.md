@@ -68,6 +68,17 @@ npm install
 
 ## Configuration
 
+### Variables d'environnement Docker (optionnel)
+
+Pour personnaliser la configuration Docker :
+
+```bash
+cp .env.docker.example .env.docker
+# Éditer .env.docker selon vos besoins
+```
+
+Les variables peuvent être définies dans `.env.docker` ou directement dans les fichiers `docker-compose.yml`.
+
 ### Backend
 
 Créer un fichier `.env` dans `apps/backend/` :
