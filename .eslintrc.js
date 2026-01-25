@@ -14,6 +14,17 @@ module.exports = {
   rules: {
     '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
     '@typescript-eslint/no-explicit-any': 'warn',
+    // Use template strings instead of string concatenation
+    'prefer-template': 'error',
+    // Always use curly braces for control statements
+    'curly': ['error', 'all'],
+    // No var, force const when possible
+    'no-var': 'error',
+    'prefer-const': 'error',
+    // Prefer arrow callbacks
+    'prefer-arrow-callback': 'error',
+    // Strict mode - 'safe' mode requires strict mode where appropriate (not needed in modules)
+    'strict': ['error', 'safe'],
   },
   ignorePatterns: ['node_modules/', 'dist/', 'build/', '.nuxt/', '.output/', 'coverage/'],
   overrides: [
