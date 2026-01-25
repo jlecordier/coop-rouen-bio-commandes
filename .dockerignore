@@ -1,0 +1,50 @@
+# Dependencies
+node_modules
+**/node_modules
+npm-debug.log*
+
+# Build outputs
+dist
+build
+.nuxt
+.output
+.nitro
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Database
+*.sqlite
+*.db
+data/
+
+# Testing
+coverage
+test-results
+playwright-report
+playwright/.cache
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Git
+.git
+.gitignore
+
+# Logs
+logs
+*.log
+
+# Temp
+.temp
+.tmp
+tmp
