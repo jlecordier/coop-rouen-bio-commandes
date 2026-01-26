@@ -1,5 +1,5 @@
-import {Injectable, OnModuleInit, OnModuleDestroy, Logger} from '@nestjs/common';
-import {ConfigService} from '@nestjs/config';
+import { Injectable, OnModuleInit, OnModuleDestroy, Logger } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import Database from 'better-sqlite3';
 import * as path from 'path';
 import * as fs from 'fs';
@@ -20,7 +20,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
         // Ensure data directory exists
         const dir = path.dirname(dbPath);
         if (!fs.existsSync(dir)) {
-            fs.mkdirSync(dir, {recursive: true});
+            fs.mkdirSync(dir, { recursive: true });
         }
 
         const verbose =
@@ -28,7 +28,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
                 (message?: unknown) => this.logger.debug(message)
             :   undefined;
 
-        this.db = new Database(dbPath, {verbose});
+        this.db = new Database(dbPath, { verbose });
 
         this.initializeSchema();
         this.logger.log(`📦 Database initialized at: ${dbPath}`);

@@ -1,13 +1,13 @@
-import {test, expect} from '@playwright/test';
+import { test, expect } from '@playwright/test';
 
 test.describe('Homepage', () => {
-    test('should display the homepage title', async ({page}) => {
+    test('should display the homepage title', async ({ page }) => {
         await page.goto('/');
 
         await expect(page.locator('h1')).toContainText('Coop Rouen Bio');
     });
 
-    test('should show system status', async ({page}) => {
+    test('should show system status', async ({ page }) => {
         await page.goto('/');
 
         // Wait for the API status to be displayed
