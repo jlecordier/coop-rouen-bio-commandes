@@ -195,6 +195,7 @@ Le script `docker.sh` fournit des commandes simplifiées :
 ```
 
 Exemples :
+
 ```bash
 # Démarrer en développement et voir les logs du backend
 ./docker.sh up-dev
