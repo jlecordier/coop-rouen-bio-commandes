@@ -89,13 +89,6 @@ export default [
 
     // Ignore patterns
     {
-        ignores: [
-            '**/node_modules/',
-            '**/dist/',
-            '**/.nuxt/',
-            '**/.output/',
-            '**/build/',
-            '**/coverage/',
-        ],
+        ignores: ['**/node_modules/', '**/dist/', '**/.nuxt/', '**/.output/', '**/build/', '**/coverage/'],
     },
 ];
