@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { AppService } from '../src/app.service';
+import { AppService } from '../src/app.service.js';
 
 describe('AppService', () => {
     it('should return welcome message', () => {
