@@ -1,7 +1,6 @@
 {
     "name": "coop-rouen-bio-commandes",
     "version": "1.0.0",
-    "type": "module",
     "description": "Gestion des commandes de La Coop RouenBio",
     "private": true,
     "workspaces": [
