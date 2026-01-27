@@ -6,6 +6,21 @@ import vueParser from 'vue-eslint-parser';
 import prettier from 'eslint-config-prettier';
 import globals from 'globals';
 
+// Common Nuxt auto-imports
+const nuxtGlobals = {
+    defineNuxtConfig: 'readonly',
+    useHead: 'readonly',
+    useRuntimeConfig: 'readonly',
+    navigateTo: 'readonly',
+    ref: 'readonly',
+    computed: 'readonly',
+    reactive: 'readonly',
+    onMounted: 'readonly',
+    onUnmounted: 'readonly',
+    watch: 'readonly',
+    watchEffect: 'readonly',
+};
+
 export default [
     // Base ESLint recommended rules
     js.configs.recommended,
@@ -22,7 +37,7 @@ export default [
             globals: {
                 ...globals.node,
                 ...globals.es2021,
-                // Nuxt globals for config files
+                // Nuxt config global
                 defineNuxtConfig: 'readonly',
             },
         },
@@ -57,18 +72,7 @@ export default [
             globals: {
                 ...globals.browser,
                 ...globals.es2021,
-                // Nuxt 3 auto-imports
-                defineNuxtConfig: 'readonly',
-                useHead: 'readonly',
-                useRuntimeConfig: 'readonly',
-                navigateTo: 'readonly',
-                ref: 'readonly',
-                computed: 'readonly',
-                reactive: 'readonly',
-                onMounted: 'readonly',
-                onUnmounted: 'readonly',
-                watch: 'readonly',
-                watchEffect: 'readonly',
+                ...nuxtGlobals,
             },
         },
         plugins: {
@@ -86,16 +90,12 @@ export default [
     // Ignore patterns
     {
         ignores: [
-            'node_modules/',
-            'dist/',
-            'build/',
-            '.nuxt/',
-            '.output/',
-            'coverage/',
             '**/node_modules/',
             '**/dist/',
             '**/.nuxt/',
             '**/.output/',
+            '**/build/',
+            '**/coverage/',
         ],
     },
 ];
